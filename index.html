@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Google Designer by Akshaya</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding-top: 50px;
+      transition: 0.3s;
+    }
+    
+    #googleLogo {
+      font-size: 80px;
+      font-weight: bold;
+      font-family: 'Product Sans', Arial, sans-serif;
+      color: #4285F4;
+      margin-bottom: 30px;
+      transition: 0.3s;
+      display: inline-block;
+    }
+    
+    .search-box {
+      width: 80%;
+      max-width: 500px;
+      height: 45px;
+      border: 2px solid #4285F4;
+      padding: 0 20px;
+      font-size: 16px;
+      outline: none;
+      transition: 0.3s;
+      margin-bottom: 40px;
+    }
+    
+    .controls {
+      background: #f1f3f4;
+      padding: 20px;
+      border-radius: 15px;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+    
+    .control-group {
+      margin: 15px 0;
+    }
+    
+    label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #3c4043;
+    }
+    
+    input[type="color"] {
+      width: 60px;
+      height: 40px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    
+    input[type="range"] {
+      width: 200px;
+    }
+    
+    .tag {
+      margin-top: 30px;
+      color: #70757a;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body id="pageBody">
+  
+  <!-- Google Logo - Ye change hoga -->
+  <div id="googleLogo">Google</div>
+  <br>
+  
+  <!-- Search Box - Ye bhi change hoga -->
+  <input class="search-box" id="searchBox" type="text" placeholder="Design your own Google">
+  
+  <!-- CONTROL PANEL - Yahan se user change karega -->
+  <div class="controls">
+    <h3>🎨 Akshaya ka Google Designer</h3>
+    
+    <div class="control-group">
+      <label>Logo ka Color:</label>
+      <input type="color" id="logoColor" value="#4285F4" oninput="updateDesign()">
+    </div>
+    
+    <div class="control-group">
+      <label>Background Color:</label>
+      <input type="color" id="bgColor" value="#ffffff" oninput="updateDesign()">
+    </div>
+    
+    <div class="control-group">
+      <label>Search Box ka Shape:</label>
+      <input type="range" id="borderRadius" min="0" max="50" value="25" oninput="updateDesign()">
+      <span id="radiusValue">25px</span>
+    </div>
+    
+    <div class="control-group">
+      <label>Logo ka Size:</label>
+      <input type="range" id="logoSize" min="40" max="120" value="80" oninput="updateDesign()">
+      <span id="sizeValue">80px</span>
+    </div>
+  </div>
+  
+  <div class="tag">Made by Akshaya - Future Google UI Designer 🚀</div>
+
+  <script>
+    function updateDesign() {
+      // 1. Colors uthao
+      let logoCol = document.getElementById('logoColor').value;
+      let bgCol = document.getElementById('bgColor').value;
+      let radius = document.getElementById('borderRadius').value;
+      let size = document.getElementById('logoSize').value;
+      
+      // 2. Apply karo
+      document.getElementById('googleLogo').style.color = logoCol;
+      document.getElementById('pageBody').style.backgroundColor = bgCol;
+      document.getElementById('searchBox').style.borderRadius = radius + 'px';
+      document.getElementById('searchBox').style.borderColor = logoCol;
+      document.getElementById('googleLogo').style.fontSize = size + 'px';
+      
+      // 3. Values dikhao
+      document.getElementById('radiusValue').innerText = radius + 'px';
+      document.getElementById('sizeValue').innerText = size + 'px';
+    }
+  </script>
+  
+</body>
+  </html>
